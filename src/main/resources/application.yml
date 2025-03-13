@@ -1,0 +1,13 @@
+spring:
+  rabbitmq:
+    host: 192.168.186.131
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: manual  #开启手动ACK确认
+        prefetch: 5  # 一次性读取多少条数据
+    publisher-confirm-type: correlated #开启 confirm 机制
+    publisher-returns: true #开启 returns 机制
